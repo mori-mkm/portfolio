@@ -754,3 +754,50 @@ Positive: positioning and results are visible before the projects; every project
 - `PROJECT_CONTENT.md` §1 + new §95, `PORTFOLIO_SPEC.md` §10.2, `HOME_WIREFRAME.md` §2/§12, `CONTEXT_MAP.md`.
 
 - **Corrected 2026-11-18 (facts, not a new decision):** the Professional Impact metrics listed above were mis-attributed. Current items: +11% lead volume (Contmatic), −20% CAC (Rocketseat), 7 days → 1 day (BIP), 4,000+ employees (Banco BV) — see `PROJECT_CONTENT.md` §95.1.
+
+### ADR-022 — Samurai & Órbita identity and project case-study pages
+
+Date: 2026-12-16 · Status: accepted (visual direction approved by the user; supersedes ADR-018's dark theme and ADR-021's Home layout)
+
+**Context**
+
+The user approved a new identity, Samurai & Órbita (`public/brand/DESIGN.md`), delivered as a reference Next.js package (ZIP). The repo stays the source of truth for infrastructure (contact API, Supabase, Resend, Turnstile, i18n). The user also asked for deeper, sourced evidence on per-project pages.
+
+**Decision**
+
+- Light editorial theme: `#FAF9F6` / `#151513` / `#686862` / `#E83924`, DM Sans served locally (`public/brand/dm.woff2`, OFL). Tailwind stays only for the existing ContactForm utility classes.
+- Home: hero (name, two-line title, one sentence, one CTA, original samurai illustration) → Projects (name + business question + one piece of evidence, linking to the case study) → About (lead + evolution paragraph, Experience / Professional results / Other work / Methods in `<details>`) → Contact (LinkedIn + the real form in `<details>`).
+- New routes: `/[locale]/projects/[slug]` (datalab-os, emporio, ai-closer, procurement) and `/[locale]/brandbook` (footer link "Branding & Design").
+- Root layout moves to `src/app/[locale]/layout.tsx` so `<html lang>` matches the page; `/` → `/en` is a config redirect (ADR-001 unchanged); unmatched URLs use `global-not-found.tsx` (`experimental.globalNotFound`).
+- Content: `src/content/home.ts` (lean, Home copy) + `src/content/projects.ts` (case studies). Every number in `projects.ts` is sourced in `docs/PROJECT_EVIDENCE.md`.
+- Old section/ui components are deleted; ZIP's static-preview toggle (`NEXT_PUBLIC_PORTFOLIO_STATIC`) is not adopted — the real form always renders.
+- `metadataBase` = `SITE_URL` in `src/lib/seo.ts`: `NEXT_PUBLIC_SITE_URL` or `https://matheusmori.com` (preview deploys keep the production canonical); canonical + hreflang + OG per page.
+
+**Alternatives considered**
+
+- Overwriting the repo with the ZIP — rejected (instruction; would drop docs/infra history).
+- Keeping `app/layout.tsx` with a fixed `lang` — rejected: PT pages would announce as English.
+
+**Consequences**
+
+AI Closer gets a case-study page without metrics (private; "Where it stands" replaces Results). Test counts appear only inside "How I evaluated it", labeled as checks — never as quality.
+
+### ADR-023 — Leaner case studies: optional results, no role/decisions/limitations sections
+
+Date: 2026-12-16 · Status: accepted (user review of the ADR-022 PR; refines ADR-022, identity unchanged)
+
+**Context**
+
+Reviewing the redesign PR, the user found the case studies read like technical reports and the Home evidence lines added little. Several published numbers (DataLab test counts, synthetic row counts, MCP checks) showed that features work, not that the product is valuable.
+
+**Decision**
+
+- Home project rows: name + question + link only. The `proof` field is removed from the content model.
+- Case-study sections: opening → problem → results (optional) → how it works → how I evaluated it → stack → next project. "My role", "Technical decisions", "Limitations and lessons" and "Where it stands" are removed from the public pages (fields `contribution`, `decisions`, `limitations`, `progress` dropped from `CaseStudy`).
+- Results only where they show value: Empório and Procurement keep theirs; DataLab OS and AI Closer have none. No placeholders.
+- Caveats that a number needs stay next to it (result notes, evaluation text, status line) instead of a separate limitations list.
+- Empório screenshot: cropped 16:10 preview that opens the full image in a native `<dialog>` (`src/components/mori/Zoom.tsx`); no modal library.
+
+**Consequences**
+
+`docs/PROJECT_EVIDENCE.md` still records all verified evidence, including what is no longer shown. Product-value benchmarks (DataLab, AI Closer) are future work in their own repositories.

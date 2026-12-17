@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local design sources — keep out of the repo
+/Matheus_Mori_Portfolio_NextJS.zip
+/Samurai contemplando um orbe na palma.png

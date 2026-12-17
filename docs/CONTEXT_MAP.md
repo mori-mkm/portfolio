@@ -4,6 +4,8 @@
 
 Legend: `SPEC` = `docs/planning/PORTFOLIO_SPEC.md`, `WIREFRAME` = `docs/planning/HOME_WIREFRAME.md`, `CONTENT` = `docs/planning/PROJECT_CONTENT.md`.
 
+> **ADR-022 (2026-12-16):** the per-section components listed below were deleted. All Home markup is in `src/app/[locale]/page.tsx`, header/footer in `src/components/mori/Shell.tsx`, case studies in `src/app/[locale]/projects/[slug]/page.tsx` + `src/content/projects.ts` (numbers sourced in `docs/PROJECT_EVIDENCE.md`), brandbook in `src/app/[locale]/brandbook/page.tsx`, styles in `src/app/globals.css`. Spec sections below still describe content intent, not current layout.
+
 ## Home section order (current — ADR-021)
 
 Hero → 01 Professional Impact (`#impact`) → 02 Selected AI & Data Projects (`#projects`) → 03 Experience → 04 Other Work & Research (`#other-work`) → 05 About → 06 Capabilities → 07 Contact. Copy source: `src/content/home.ts`; boundaries: CONTENT §95. Sections below that predate ADR-021 point at historical spec ranges — check ADR-021 first.

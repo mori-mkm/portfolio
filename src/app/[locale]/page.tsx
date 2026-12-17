@@ -1,117 +1,130 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { ProfessionalImpact } from "@/components/sections/ProfessionalImpact";
-import { SelectedWork } from "@/components/sections/SelectedWork";
-import { Experience } from "@/components/sections/Experience";
-import { OtherWork } from "@/components/sections/OtherWork";
-import { About } from "@/components/sections/About";
-import { Capabilities } from "@/components/sections/Capabilities";
-import { Contact } from "@/components/sections/Contact";
 import { homeContent } from "@/content/home";
+import { caseStudies } from "@/content/projects";
 import { isValidLocale } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
+import { Shell, Portrait } from "@/components/mori/Shell";
+import { ContactForm } from "@/components/forms/ContactForm";
 
-export default async function HomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
+  if (!isValidLocale(locale)) return {};
+  const m = homeContent[locale].meta;
+  return pageMeta(locale, "", m.title, m.description);
+}
 
-  if (!isValidLocale(locale)) {
-    notFound();
-  }
-
-  const content = homeContent[locale];
-
+export default async function Home({ params }: Props) {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) notFound();
+  const c = homeContent[locale];
+  const a = c.about;
   return (
-    <>
-      <Header
-        locale={locale}
-        brand={content.brand}
-        nav={content.nav}
-        languageSwitcher={content.languageSwitcher}
-        menuToggle={content.menuToggle}
-        github={{
-          label: content.externalLinks.github,
-          href: content.externalLinks.githubHref,
-        }}
-        linkedin={{
-          label: content.externalLinks.linkedin,
-          href: content.externalLinks.linkedinHref,
-        }}
-      />
-      <main>
-        {/* ADR-021 hiring-first order: Hero → 01 Impact → 02 Projects → 03 Experience → 04 Other Work → 05 About → 06 Capabilities → 07 Contact. */}
-        <Hero
-          eyebrow={content.hero.eyebrow}
-          name={content.hero.name}
-          headlineLine1={content.hero.headlineLine1}
-          headlineLine2={content.hero.headlineLine2}
-          paragraphs={content.hero.paragraphs}
-          primaryCta={content.hero.primaryCta}
-          primaryCtaHref={content.hero.primaryCtaHref}
-          scrollCue={content.hero.scrollCue}
-          scrollCueHref={content.hero.scrollCueHref}
-        />
-        <ProfessionalImpact {...content.professionalImpact} />
-        <SelectedWork
-          eyebrow={content.selectedWork.eyebrow}
-          headlineLine1={content.selectedWork.headlineLine1}
-          headlineLine2={content.selectedWork.headlineLine2}
-          supportingCopy={content.selectedWork.supportingCopy}
-          githubLabel={content.selectedWork.githubLabel}
-          demoLabel={content.selectedWork.demoLabel}
-          projects={content.selectedWork.projects}
-        />
-        <Experience
-          eyebrow={content.experience.eyebrow}
-          headlineLine1={content.experience.headlineLine1}
-          headlineLine2={content.experience.headlineLine2}
-          intro={content.experience.intro}
-          items={content.experience.items}
-        />
-        <OtherWork {...content.otherWork} />
-        <About {...content.about} />
-        <Capabilities
-          eyebrow={content.capabilities.eyebrow}
-          headlineLine1={content.capabilities.headlineLine1}
-          headlineLine2={content.capabilities.headlineLine2}
-          supportingCopy={content.capabilities.supportingCopy}
-          groups={content.capabilities.groups}
-        />
-        <Contact
-          eyebrow={content.contact.eyebrow}
-          headlineLine1={content.contact.headlineLine1}
-          headlineLine2={content.contact.headlineLine2}
-          supportingCopy={content.contact.supportingCopy}
-          fields={content.contact.fields}
-          submitLabel={content.contact.submitLabel}
-          submittingLabel={content.contact.submittingLabel}
-          success={content.contact.success}
-          error={content.contact.error}
-          privacyCopy={content.contact.privacyCopy}
-          locale={locale}
-          linkedin={{
-            label: content.externalLinks.linkedin,
-            href: content.externalLinks.linkedinHref,
-          }}
-          github={{
-            label: content.externalLinks.github,
-            href: content.externalLinks.githubHref,
-          }}
-        />
-      </main>
-      <Footer
-        brand={content.brand}
-        content={content.footer}
-        links={[
-          { label: content.externalLinks.linkedin, href: content.externalLinks.linkedinHref },
-          { label: content.externalLinks.github, href: content.externalLinks.githubHref },
-        ]}
-      />
-    </>
+    <Shell locale={locale}>
+      <section className="wrap hero">
+        <div>
+          <h1>
+            {c.hero.line1}
+            <span>{c.hero.line2}</span>
+          </h1>
+          <p>{c.hero.lead}</p>
+          <a className="line action" href="#projects">
+            {c.hero.cta} <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <Portrait locale={locale} priority />
+      </section>
+
+      <section className="wrap block" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">{c.projectsTitle}</h2>
+        {caseStudies[locale].map((p) => (
+          <Link className="row" href={`/${locale}/projects/${p.slug}`} key={p.slug}>
+            <h3>{p.title}</h3>
+            <div>
+              <p>{p.question}</p>
+            </div>
+            <span aria-hidden="true">
+              <i className="diagonal" />
+            </span>
+          </Link>
+        ))}
+      </section>
+
+      <section className="wrap block split" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">{a.title}</h2>
+        <div>
+          <p className="lead">{a.lead}</p>
+          {a.paragraphs.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
+          <details id="experience">
+            <summary>{a.experienceTitle}</summary>
+            {c.experience.map((x) => (
+              <article key={x.company}>
+                <h3>{x.company}</h3>
+                <small>
+                  {x.period} · {x.role}
+                </small>
+                <p>{x.description}</p>
+              </article>
+            ))}
+          </details>
+          <details id="impact">
+            <summary>{a.impactTitle}</summary>
+            <dl className="impact">
+              {c.impact.map((x) => (
+                <div key={x.value}>
+                  <dt>{x.value}</dt>
+                  <dd>{x.description}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+          <details id="other-work">
+            <summary>{a.otherWorkTitle}</summary>
+            {c.otherWork.map((x) => (
+              <article key={x.title}>
+                <h3>{x.title}</h3>
+                <small>{x.context}</small>
+                <p>{x.description}</p>
+                {x.evidence && <p>{x.evidence}</p>}
+                <div className="links">
+                  {x.links.map((l) => (
+                    <a className="line" key={l.href} href={l.href}>
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </details>
+          <details id="methods">
+            <summary>{a.methodsTitle}</summary>
+            {c.methods.map((g) => (
+              <article key={g.title}>
+                <small>{g.title}</small>
+                <p>{g.items.join(" · ")}</p>
+              </article>
+            ))}
+          </details>
+        </div>
+      </section>
+
+      <section className="wrap block split" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">{c.contactSection.title}</h2>
+        <div>
+          <p className="lead">{c.contactSection.lead}</p>
+          <a className="line" href={c.externalLinks.linkedinHref}>
+            {c.contactSection.linkedin}
+          </a>
+          <details>
+            <summary>{c.contactSection.formToggle}</summary>
+            <ContactForm locale={locale} {...c.contact} />
+          </details>
+        </div>
+      </section>
+    </Shell>
   );
 }

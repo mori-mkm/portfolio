@@ -4,23 +4,20 @@
 
 ## Task
 
-ID: CONTENT-CAREER-FACTS
-Title: Correct career facts and copy against the Master Resume (no redesign, no new ADR)
-Status: done - verified on branch `feat/dark-editorial` (from `d59a42d`); not committed.
+ID: LEANER-CASE-STUDIES
+Title: Simplify project case studies and Home project rows (ADR-023)
+Status: done — verified on branch `feat/samurai-orbita-redesign` (HEAD `ea6b27d`); not committed, awaiting the user's visual review.
 
 ## Scope
 
-IN: `src/content/home.ts` (EN + PT) - Professional Impact, Experience descriptions, Other Work (Developer Market Research copy/link, FarmIA award link, Wavelet year), About opening; current-state notes in planning docs, ADR-021 correction pointer, progress.
+IN: Home project rows, `src/content/projects.ts`, `src/app/[locale]/projects/[slug]/page.tsx`, `src/components/mori/Zoom.tsx`, case-study CSS, docs (ADR-023, architecture, evidence, progress).
 
-OUT: layout, section/project order, Hero, Featured Work, Capabilities, Contact/backend, media, portrait, `<html lang>`; commit/push/deploy.
-
-Source of truth for career facts: `C:\Users\mathe\Desktop\Curriculo\Curriculo_Mestre_Matheus_Mori.md` (updated 2026-11-12).
+OUT: identity, brandbook, About/Experience, SEO, contact stack, dependencies, product repositories, new metrics.
 
 ## Acceptance criteria
 
-- [x] Impact: +11% lead volume (Contmatic), −20% CAC (Rocketseat), 7 days → 1 day (BIP), 4,000+ employees covered (Banco BV); exactly 4 items.
-- [x] Experience: Contmatic +11% leads / −13% CPL; Rocketseat +15% purchase volume / −20% CAC; BIP direct intern → mid-level promotion; Banco BV policy "helped inform".
-- [x] FarmIA keeps GitHub + adds award post; Developer Market Research uses the LinkedIn post URL and label.
-- [x] Wavelet thesis shows no year.
-- [x] EN/PT parity; Featured Work, Capabilities and Contact unchanged.
-- [x] `npm run verify` and `git diff --check` pass; no overflow at 1440/768/390 EN + PT.
+- [x] Home rows: name + question + link; no evidence lines (EN + PT).
+- [x] Section matrix: DataLab and AI Closer = problem, how it works, evaluation, stack; Empório and Procurement add results. No role, decisions, limitations or "where it stands" sections.
+- [x] No new metric; DataLab evaluation qualitative; caveats kept next to the numbers they qualify.
+- [x] Empório screenshot: compact preview + accessible native modal (Escape, focus return, scroll lock, reduced motion).
+- [x] `npm run verify`, `git diff --check`; 12 pages × 5 widths with no overflow, console errors or empty sections.
