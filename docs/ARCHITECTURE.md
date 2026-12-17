@@ -11,10 +11,12 @@ Browser
 Next.js App Router (src/app)
   |
   v
-/ -> redirect -> /[locale] (en | pt)
-  |
+/ -> redirect (next.config) -> /[locale] (en | pt)   root layout: src/app/[locale]/layout.tsx
+  |   /[locale]                  Home
+  |   /[locale]/projects/[slug]  case studies
+  |   /[locale]/brandbook        Branding & Design
   v
-shared page/section components (src/components, planned)
+src/components/mori/{Shell,Palette}.tsx + src/components/forms/ContactForm.tsx
   |
   v
 typed localized content (src/content)
@@ -28,30 +30,23 @@ typed localized content (src/content)
 - React 19.2.8
 - TypeScript
 - Tailwind CSS 4 (`@tailwindcss/postcss`, no legacy `tailwind.config.*`)
-- Geist Sans / Geist Mono via `next/font/google`
+- DM Sans, self-hosted (`public/brand/dm.woff2`); identity in `public/brand/DESIGN.md` (ADR-022)
 - ESLint 9 (`eslint-config-next`) — script is `eslint`, not `next lint`
 - No database, no auth, no CMS, no external i18n library (V1)
 - Deployment target: Vercel (not yet configured)
 
 ## Routing
 
-Confirmed in code:
+Confirmed in code (ADR-022):
 
-- `src/app/page.tsx` — redirects `/` to `/en` (`redirect("/en")`)
-- `src/app/[locale]/page.tsx` — locale-scoped home
-- `src/lib/i18n.ts` — `locales = ["en", "pt"]`, `defaultLocale = "en"`, `isValidLocale()`
+- `next.config.ts` — redirects `/` to `/en`; `experimental.globalNotFound` + `src/app/global-not-found.tsx` for unmatched URLs
+- `src/app/[locale]/layout.tsx` — root layout, `<html lang>` per locale, `dynamicParams = false`
+- `src/app/[locale]/page.tsx` — Home
+- `src/app/[locale]/projects/[slug]/page.tsx` — case studies from `src/content/projects.ts`
+- `src/app/[locale]/brandbook/page.tsx` — Branding & Design
+- `src/lib/i18n.ts` — `locales = ["en", "pt"]`, `defaultLocale = "en"`, `isValidLocale()`; `src/lib/seo.ts` — per-page metadata
 
-Planned (not yet implemented — see `docs/tasks/BACKLOG.md`):
-
-```text
-/[locale]/projects
-/[locale]/projects/[slug]
-/[locale]/case-studies
-/[locale]/case-studies/[slug]
-/[locale]/research
-/[locale]/writing
-/[locale]/writing/[slug]
-```
+Not planned for now: `/case-studies`, `/research`, `/writing` (Writing stays deferred until real articles exist).
 
 ## Repository structure
 

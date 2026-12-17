@@ -39,6 +39,8 @@ M1 - Home foundation (M1-02 through M1-08 done; M1-09 not started)
 - **Home refinement** (2026-11-09, ADR-021): order Hero → 01 Professional Impact → 02 Selected AI & Data Projects (DataLab OS, Empório, AI Closer, Procurement) → 03 Experience → 04 Other Work & Research → 05 About → 06 Capabilities → 07 Contact. Attrition moved to Other Work; Case Studies / Research sections merged (components deleted). AI Closer = private, in development, no links/metrics, does not back Capabilities (`PROJECT_CONTENT.md` §95). Media union diagram | image | video in a 16:10 stage. About is portrait-ready but no real portrait exists — recommended `public/about/matheus-portrait.webp`, 4:5. Committed `d59a42d`.
 - **Career-fact correction** (2026-11-18, no new ADR): Professional Impact, Experience, Other Work (FarmIA award link, Developer Market Research LinkedIn link, Wavelet year removed) and About opening corrected against the Master Resume (`C:\Users\mathe\Desktop\Curriculo\Curriculo_Mestre_Matheus_Mori.md`) — the authoritative source for career facts; project repos stay authoritative for project claims. Metric meanings: `PROJECT_CONTENT.md` §95.1. Verified, not committed.
 
+- **Samurai & Órbita redesign** (2026-12-16, ADR-022): light editorial identity from the approved ZIP (`public/brand/DESIGN.md`), DM Sans self-hosted. Home = hero → Projects (question + one evidence line) → About (details: Experience, Professional results, Other work, Methods) → Contact (real form). New routes `/[locale]/projects/[slug]` and `/[locale]/brandbook`. Root layout now `src/app/[locale]/layout.tsx` (`/` → `/en` via next.config, `global-not-found.tsx`). Content: `src/content/home.ts` (lean) + `src/content/projects.ts`; **every project number is sourced in `docs/PROJECT_EVIDENCE.md` — update both together.** Old `components/{layout,sections,ui}` deleted. Branch `feat/samurai-orbita-redesign`, not committed.
+
 ## In progress
 
 - None. M1-08 is done; M1-09 has not been started (Footer, or Contact production integration once the user configures Supabase/Resend/Turnstile — whichever the user wants first).
@@ -72,7 +74,8 @@ See `docs/DECISIONS.md` for full rationale. Do not duplicate here — pointer on
 - ADR-013: Research & Recognition items (Wavelet thesis, FarmIA, Retail Sales Forecasting) — now a group in Other Work & Research (ADR-021).
 - ADR-014: Contact form backend - Supabase (persistence) + Resend (notification) attempted independently via `Promise.allSettled`, never chained; service-role/API keys server-only, resolved lazily at request time so the app builds with no env configured.
 - ADR-016: Application Job removed from Selected Work entirely (not reassigned, not replaced).
-- ADR-018: dark editorial identity; `--text-muted` #85847E and dark button text are deliberate WCAG deviations from the requested palette.
+- ADR-022: Samurai & Órbita light identity + case-study pages (supersedes ADR-018's dark theme and ADR-021's Home layout).
+- ADR-018 (superseded by ADR-022): dark editorial identity; `--text-muted` #85847E and dark button text are deliberate WCAG deviations from the requested palette.
 - ADR-019: Empório = fictional-store technical case: never production/client/live inventory/RAG. AI Evaluation backed by Empório.
 - ADR-021: current Home order and featured projects (01 DataLab OS, 02 Empório, 03 AI Closer, 04 Procurement); AI Closer's stack never backs Capabilities.
 - ADR-017: DataLab OS is Selected Work `01` (flagship); its Selected Work list is historical (see ADR-019). Capabilities evidence boundary updated (Agent Orchestration, LangGraph, AI Observability, FastAPI now backed).
