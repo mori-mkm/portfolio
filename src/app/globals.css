@@ -252,9 +252,8 @@ footer nav {
 .case > .block:first-of-type {
   margin-top: 5rem;
 }
-.demo {
+.zoom {
   margin-top: 2rem;
-  max-width: min(100%, 32rem);
 }
 .flow {
   border-left: 1px solid var(--border);
@@ -432,12 +431,8 @@ p.specimen {
 }
 
 /* ---- Case studies, results and home additions (ADR-022) ---- */
-.row > div p,
-.row > div small {
+.row > div p {
   margin: 0;
-}
-.row > div small {
-  margin-top: 0.5em;
 }
 .impact div {
   display: grid;
@@ -535,12 +530,6 @@ p.specimen {
   font-size: clamp(1.2rem, 1.6vw, 1.6rem);
   margin-bottom: 0.5em;
 }
-.plain li {
-  line-height: 1.55;
-  max-width: 60ch;
-  padding-block: 0.8rem;
-  border-top: 1px solid var(--border);
-}
 .scroll {
   overflow-x: auto;
   margin-top: 2rem;
@@ -599,8 +588,61 @@ thead th {
   padding: 1.5rem 0 0;
   border-top: 1px solid var(--border);
 }
-.case .demo {
+/* Empório screenshot: cropped landscape preview, full image in a modal <dialog> */
+.zoom button {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  text-align: left;
+  cursor: zoom-in;
+}
+.zoom button img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 42%;
   border: 1px solid var(--border);
+}
+.zoom button span {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: var(--gray);
+}
+.zoom button:hover span {
+  color: var(--ink);
+}
+.zoom dialog {
+  max-width: min(94vw, 61rem);
+  max-height: 92dvh;
+  margin: auto;
+  padding: 1rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.zoom dialog::backdrop {
+  background: #151513d9;
+}
+.zoom dialog button {
+  display: block;
+  margin: 0 0 1rem auto;
+}
+.zoom dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  /* keep the screenshot text legible on phones; the dialog scrolls internally */
+  .zoom dialog img {
+    width: 640px;
+    max-width: none;
+  }
+}
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 @media (max-width: 760px) {
   .impact div {

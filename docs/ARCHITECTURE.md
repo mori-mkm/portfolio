@@ -42,7 +42,7 @@ Confirmed in code (ADR-022):
 - `next.config.ts` — redirects `/` to `/en`; `experimental.globalNotFound` + `src/app/global-not-found.tsx` for unmatched URLs
 - `src/app/[locale]/layout.tsx` — root layout, `<html lang>` per locale, `dynamicParams = false`
 - `src/app/[locale]/page.tsx` — Home
-- `src/app/[locale]/projects/[slug]/page.tsx` — case studies from `src/content/projects.ts`
+- `src/app/[locale]/projects/[slug]/page.tsx` — case studies from `src/content/projects.ts`; sections: problem → results (optional) → how it works → evaluation → stack (ADR-023); `src/components/mori/Zoom.tsx` = screenshot preview + native `<dialog>`
 - `src/app/[locale]/brandbook/page.tsx` — Branding & Design
 - `src/lib/i18n.ts` — `locales = ["en", "pt"]`, `defaultLocale = "en"`, `isValidLocale()`; `src/lib/seo.ts` — per-page metadata
 

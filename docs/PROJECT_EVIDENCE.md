@@ -14,6 +14,19 @@ Evidence types used on the site:
 | Synthetic data | Generated data with known ground truth |
 | Integration check | A pass/fail test of behavior — not a measure of quality or accuracy |
 
+## Publication status (ADR-023, 2026-12-16)
+
+The tables below keep all verified evidence. Since ADR-023, only part of it is shown on the site:
+
+| Project | Published on the site | Verified, not published (low editorial value) | Not yet evaluated (future work) |
+|---|---|---|---|
+| DataLab OS | No numbers. "How I evaluated it" describes the checks qualitatively (oracle, adversarial reviewer tests, browser and MCP integration checks) | 27 adversarial rejections, 15,547 synthetic orders, leaky-dataset demo, 27/27 MCP checks, test counts | Answer accuracy on open questions, reviewer detection rate, cost per correct task |
+| Empório | 28/30 vs 24/30 vs 25/30, 9/10 reserved, −71% eval-run cost, dev-runs table | — | Accuracy on new cases, cost per resolved conversation |
+| AI Closer | No numbers; qualitative status in the status line and evaluation text | Internal synthetic numbers (see below) | Signal-detection precision, recommendation relevance, latency to a useful suggestion |
+| Procurement | Coverage 79.9% → 100%, −34% MAE log (same sample), +1.8% out-of-time 2026, 5.8M records, model table | Flag rate, tuning gain, known vs unseen error, CATMAT null rate | Quality of the review prioritization for a human decision |
+
+The Home project rows carry no evidence line since ADR-023.
+
 ## DataLab OS — public repo `mori-mkm/datalab-os` (main @ `71fc454`, v0.7)
 
 | Claim on site | Value | Source | Type / caveat |
@@ -22,7 +35,7 @@ Evidence types used on the site:
 | Orders / customers / products / months | 15,547 / 800 / 40 / 23 | README "Business analytics" | Synthetic data |
 | Leaky dataset rejected, clean approved | qualitative | README "Multi-agent data science"; `VERIFICATION.md` V10 | Included demo |
 | MCP protocol checks | 27/27 | README "Verified behavior" (v0.7) | Integration check |
-| Backend tests / gateway browser / workspace browser | 1,032 / 17/17 / 52/52 | README "Verified behavior" | Integration checks — shown only in "How I evaluated it" |
+| Backend tests / gateway browser / workspace browser | 1,032 / 17/17 / 52/52 | README "Verified behavior" | Integration checks — not published since ADR-023 |
 
 Not published: the LLM intent-parsing evaluation (`scripts/llm_intent_eval.py`, L01) is recorded as PARTIAL in `tasks/ANALYTICS-005.md`.
 

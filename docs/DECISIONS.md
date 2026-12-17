@@ -781,3 +781,23 @@ The user approved a new identity, Samurai & Órbita (`public/brand/DESIGN.md`), 
 **Consequences**
 
 AI Closer gets a case-study page without metrics (private; "Where it stands" replaces Results). Test counts appear only inside "How I evaluated it", labeled as checks — never as quality.
+
+### ADR-023 — Leaner case studies: optional results, no role/decisions/limitations sections
+
+Date: 2026-12-16 · Status: accepted (user review of the ADR-022 PR; refines ADR-022, identity unchanged)
+
+**Context**
+
+Reviewing the redesign PR, the user found the case studies read like technical reports and the Home evidence lines added little. Several published numbers (DataLab test counts, synthetic row counts, MCP checks) showed that features work, not that the product is valuable.
+
+**Decision**
+
+- Home project rows: name + question + link only. The `proof` field is removed from the content model.
+- Case-study sections: opening → problem → results (optional) → how it works → how I evaluated it → stack → next project. "My role", "Technical decisions", "Limitations and lessons" and "Where it stands" are removed from the public pages (fields `contribution`, `decisions`, `limitations`, `progress` dropped from `CaseStudy`).
+- Results only where they show value: Empório and Procurement keep theirs; DataLab OS and AI Closer have none. No placeholders.
+- Caveats that a number needs stay next to it (result notes, evaluation text, status line) instead of a separate limitations list.
+- Empório screenshot: cropped 16:10 preview that opens the full image in a native `<dialog>` (`src/components/mori/Zoom.tsx`); no modal library.
+
+**Consequences**
+
+`docs/PROJECT_EVIDENCE.md` still records all verified evidence, including what is no longer shown. Product-value benchmarks (DataLab, AI Closer) are future work in their own repositories.

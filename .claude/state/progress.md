@@ -40,6 +40,7 @@ M1 - Home foundation (M1-02 through M1-08 done; M1-09 not started)
 - **Career-fact correction** (2026-11-18, no new ADR): Professional Impact, Experience, Other Work (FarmIA award link, Developer Market Research LinkedIn link, Wavelet year removed) and About opening corrected against the Master Resume (`C:\Users\mathe\Desktop\Curriculo\Curriculo_Mestre_Matheus_Mori.md`) — the authoritative source for career facts; project repos stay authoritative for project claims. Metric meanings: `PROJECT_CONTENT.md` §95.1. Verified, not committed.
 
 - **Samurai & Órbita redesign** (2026-12-16, ADR-022): light editorial identity from the approved ZIP (`public/brand/DESIGN.md`), DM Sans self-hosted. Home = hero → Projects (question + one evidence line) → About (details: Experience, Professional results, Other work, Methods) → Contact (real form). New routes `/[locale]/projects/[slug]` and `/[locale]/brandbook`. Root layout now `src/app/[locale]/layout.tsx` (`/` → `/en` via next.config, `global-not-found.tsx`). Content: `src/content/home.ts` (lean) + `src/content/projects.ts`; **every project number is sourced in `docs/PROJECT_EVIDENCE.md` — update both together.** Old `components/{layout,sections,ui}` deleted. Branch `feat/samurai-orbita-redesign`, not committed.
+- **Leaner case studies** (2026-12-16, ADR-023): Home rows = name + question only (`proof` removed); case studies = problem → results (optional; Empório and Procurement only) → how it works → evaluation → stack. Role/decisions/limitations/progress sections and fields removed; caveats live next to the numbers. Empório screenshot uses `components/mori/Zoom.tsx` (native `<dialog>`). `PROJECT_EVIDENCE.md` keeps the unpublished evidence. Not committed.
 
 ## In progress
 
@@ -74,6 +75,7 @@ See `docs/DECISIONS.md` for full rationale. Do not duplicate here — pointer on
 - ADR-013: Research & Recognition items (Wavelet thesis, FarmIA, Retail Sales Forecasting) — now a group in Other Work & Research (ADR-021).
 - ADR-014: Contact form backend - Supabase (persistence) + Resend (notification) attempted independently via `Promise.allSettled`, never chained; service-role/API keys server-only, resolved lazily at request time so the app builds with no env configured.
 - ADR-016: Application Job removed from Selected Work entirely (not reassigned, not replaced).
+- ADR-023: case studies trimmed; results optional; Home evidence lines removed (refines ADR-022).
 - ADR-022: Samurai & Órbita light identity + case-study pages (supersedes ADR-018's dark theme and ADR-021's Home layout).
 - ADR-018 (superseded by ADR-022): dark editorial identity; `--text-muted` #85847E and dark button text are deliberate WCAG deviations from the requested palette.
 - ADR-019: Empório = fictional-store technical case: never production/client/live inventory/RAG. AI Evaluation backed by Empório.

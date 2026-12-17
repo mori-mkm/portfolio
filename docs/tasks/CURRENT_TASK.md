@@ -4,22 +4,20 @@
 
 ## Task
 
-ID: SAMURAI-ORBITA-REDESIGN
-Title: Integrate the approved Samurai & Órbita identity, rewrite EN/PT copy, add sourced case-study pages and the brandbook (ADR-022)
-Status: done — verified on branch `feat/samurai-orbita-redesign` (from `fix/career-facts` @ `49b9e41`); not committed, not pushed.
+ID: LEANER-CASE-STUDIES
+Title: Simplify project case studies and Home project rows (ADR-023)
+Status: done — verified on branch `feat/samurai-orbita-redesign` (HEAD `ea6b27d`); not committed, awaiting the user's visual review.
 
 ## Scope
 
-IN: UI layer from the approved ZIP (Shell, globals.css, brand assets), Home, `/[locale]/projects/[slug]`, `/[locale]/brandbook`, locale root layout + metadata, content (`home.ts`, `projects.ts`), `docs/PROJECT_EVIDENCE.md`, ADR-022, architecture/progress notes.
+IN: Home project rows, `src/content/projects.ts`, `src/app/[locale]/projects/[slug]/page.tsx`, `src/components/mori/Zoom.tsx`, case-study CSS, docs (ADR-023, architecture, evidence, progress).
 
-OUT: contact API / Supabase / Resend / Turnstile code (unchanged), dependencies, deploy, push, merge.
+OUT: identity, brandbook, About/Experience, SEO, contact stack, dependencies, product repositories, new metrics.
 
 ## Acceptance criteria
 
-- [x] Hero exactly as approved (title, one sentence, "Ver projetos ↓", original samurai PNG converted losslessly in alpha).
-- [x] Four projects in order; each Home row = name + question + one piece of evidence + link.
-- [x] Each case study: opening, problem, role, results (or "where it stands"), how it works, decisions, evaluation, limitations, stack, next project. Every number sourced in `docs/PROJECT_EVIDENCE.md`.
-- [x] AI Closer shows no metrics, links or confidential data.
-- [x] Brandbook at `/en/brandbook`, `/pt/brandbook`, linked from the footer; copyable palette; SVG + DESIGN.md downloads.
-- [x] Contact form, API and validations unchanged and rendered (no message sent).
-- [x] `npm run verify` passes; no horizontal overflow or console errors at 375/768/1024/1440/1920 on Home, 4 case studies and brandbook (EN + PT); keyboard focus visible; reduced motion respected.
+- [x] Home rows: name + question + link; no evidence lines (EN + PT).
+- [x] Section matrix: DataLab and AI Closer = problem, how it works, evaluation, stack; Empório and Procurement add results. No role, decisions, limitations or "where it stands" sections.
+- [x] No new metric; DataLab evaluation qualitative; caveats kept next to the numbers they qualify.
+- [x] Empório screenshot: compact preview + accessible native modal (Escape, focus return, scroll lock, reduced motion).
+- [x] `npm run verify`, `git diff --check`; 12 pages × 5 widths with no overflow, console errors or empty sections.

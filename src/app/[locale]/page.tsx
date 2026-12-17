@@ -44,7 +44,6 @@ export default async function Home({ params }: Props) {
             <h3>{p.title}</h3>
             <div>
               <p>{p.question}</p>
-              <small>{p.proof}</small>
             </div>
             <span aria-hidden="true">
               <i className="diagonal" />

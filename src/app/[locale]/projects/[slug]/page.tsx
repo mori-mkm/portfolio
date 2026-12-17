@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/mori/Shell";
+import { Zoom } from "@/components/mori/Zoom";
 import { caseLabels, caseStudies, type Result } from "@/content/projects";
 import { isValidLocale, locales } from "@/lib/i18n";
 import { pageMeta } from "@/lib/seo";
@@ -88,12 +88,6 @@ export default async function Study({ params }: Props) {
           ))}
         </Part>
 
-        <Part title={t.contribution}>
-          {p.contribution.map((x) => (
-            <p key={x}>{x}</p>
-          ))}
-        </Part>
-
         {p.results && (
           <Part title={t.results}>
             <div className="results">
@@ -110,14 +104,6 @@ export default async function Study({ params }: Props) {
           </Part>
         )}
 
-        {p.progress && (
-          <Part title={t.progress}>
-            {p.progress.map((x) => (
-              <p key={x}>{x}</p>
-            ))}
-          </Part>
-        )}
-
         <Part title={t.how}>
           <ol className="flow">
             {p.how.steps.map((s) => (
@@ -127,16 +113,7 @@ export default async function Study({ params }: Props) {
           {p.how.text.map((x) => (
             <p key={x}>{x}</p>
           ))}
-          {p.how.image && <Image className="demo" unoptimized {...p.how.image} alt={p.how.image.alt} />}
-        </Part>
-
-        <Part title={t.decisions}>
-          {p.decisions.map((d) => (
-            <div className="decision" key={d.title}>
-              <h3>{d.title}</h3>
-              <p>{d.text}</p>
-            </div>
-          ))}
+          {p.how.image && <Zoom image={p.how.image} expand={t.expand} close={t.close} />}
         </Part>
 
         <Part title={t.evaluation}>
@@ -170,14 +147,6 @@ export default async function Study({ params }: Props) {
               {p.table.note && <small>{p.table.note}</small>}
             </div>
           )}
-        </Part>
-
-        <Part title={t.limitations}>
-          <ul className="plain">
-            {p.limitations.map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
         </Part>
 
         <Part title={t.stack}>
